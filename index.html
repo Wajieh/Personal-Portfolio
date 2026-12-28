@@ -24,7 +24,7 @@
       <a class="brand" href="#top" aria-label="Wajieh Badar, home"><img src="assets/wb.svg" alt="" width="63" height="34"></a>
       <button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false" hidden><span></span><span></span></button>
       <nav id="nav" aria-label="Main">
-        <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
+        <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a>
       </nav>
       <a class="btn touch" href="#contact">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
@@ -80,7 +80,7 @@
           <ul>
             <li>Cut query time from 330 to 30 seconds on a healthcare graph with 1.45 billion nodes.</li>
             <li>Delivered three systems from requirements through deployment on AWS Bedrock.</li>
-            <li>Used MLflow and SHAP to track and explain a claims denial model that achieved 86.55% accuracy.</li>
+            <li>Used SHAP to explain claim denial predictions and MLflow to track experiments and manage model versions.</li>
           </ul>
         </article>
         <article>
@@ -109,21 +109,28 @@
             <a class="shot" href="#forecast" aria-label="Open the treasury forecast demo"><img width="960" height="640" loading="lazy" src="assets/forecast.webp" alt="Sample treasury dashboard plotting historical and forecast cash flow"></a>
             <h3>eBay Treasury Forecasting</h3>
             <p>Helped train 21 models to forecast intercompany transactions over 40 days.</p>
-            <p class="stack">Spark SQL, BigQuery, Streamlit, Optuna</p>
+            <p class="stack">Spark SQL, BigQuery, Streamlit, Optuna<br>May – Oct 2026</p>
             <div class="links"><a href="#forecast" aria-label="Live demo of treasury forecasting">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/Wajieh">GitHub profile <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
           </article>
           <article>
             <a class="shot" href="#cypher" aria-label="Open the Cypher query demo"><img width="960" height="640" loading="lazy" src="assets/cypher.webp" alt="Example of a plain English question translated to a Cypher graph query"></a>
             <h3>NL to Cypher</h3>
             <p>Translated questions into healthcare graph queries with 87.5% accuracy.</p>
-            <p class="stack">AWS Bedrock, Neo4j, HAKI, LangGraph</p>
+            <p class="stack">AWS Bedrock, Neo4j, HAKI, LangGraph<br>Jul 2025 – Jan 2026</p>
             <div class="links"><a href="#cypher" aria-label="Live demo of NL to Cypher">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/Wajieh">GitHub profile <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
           </article>
           <article>
-            <a class="shot" href="#harp" aria-label="Open the assistive robotics demo"><img width="960" height="640" loading="lazy" src="assets/harp.webp" alt="Simulated robot vision display showing a person raising a hand"></a>
+            <a class="shot" href="#claims" aria-label="Open the claims denial demo"><img width="960" height="640" loading="lazy" src="assets/claims.webp" alt="Sample claim with three factors contributing to predicted denial risk"></a>
+          <h3>Healthcare Claims Denial Predictor</h3>
+          <p>Built decision tree and neural network models to predict claim denials with <strong>86.55% accuracy</strong> and <strong>0.9465 AUC</strong>.</p>
+          <p class="stack">Python, MongoDB, TensorFlow, MLflow, SHAP<br><time datetime="2025-10">Oct 2025</time></p>
+          <div class="links"><a href="#claims" aria-label="Live demo of claims denial prediction">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/Wajieh">GitHub profile <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </article>
+        <article>
+          <a class="shot" href="#harp" aria-label="Open the assistive robotics demo"><img width="960" height="640" loading="lazy" src="assets/harp.webp" alt="Simulated robot vision display showing a person raising a hand"></a>
             <h3>HARP Assistive Robot</h3>
             <p>Enabled a humanoid robot to recognize actions and respond by voice.</p>
-            <p class="stack">ROS 2, TensorFlow Lite, Gemini 2.0, Whisper</p>
+            <p class="stack">ROS 2, TensorFlow Lite, Gemini 2.0, Whisper<br>Sep 2024 – May 2025</p>
             <div class="links"><a href="#harp" aria-label="Live demo of HARP">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/Wajieh">GitHub profile <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
           </article>
         </div>
@@ -137,10 +144,36 @@
           <dt>Programming</dt><dd>Python, SQL, Cypher, pandas, NumPy</dd>
           <dt>Machine learning</dt><dd>TensorFlow, CatBoost, XGBoost, Optuna, SHAP, MLflow</dd>
           <dt>AI agents</dt><dd>AWS Bedrock, LangChain, LangGraph, RAG, Glean</dd>
-          <dt>Data &amp; tools</dt><dd>Neo4j, Spark SQL, BigQuery, Streamlit, Docker, Git</dd>
+          <dt>Data &amp; tools</dt><dd>Neo4j, MongoDB, Spark SQL, BigQuery, Streamlit, Docker, Git</dd>
           <dt>Robotics</dt><dd>ROS 2, TensorFlow Lite, Arduino, SolidWorks, PCB design</dd>
         </dl>
-        <p class="cert">AWS Certified Machine Learning – Associate (MLA&#45;C02)</p>
+      </div>
+    </section>
+    <section id="certifications" class="wrap split" aria-labelledby="certifications-title">
+      <h2 id="certifications-title">Certifications</h2>
+      <div>
+        <div class="credential">
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path d="M9 19 6 30l6-3 3 3 1-8 1 8 3-3 6 3-3-11"/>
+            <circle cx="16" cy="12" r="10" fill="white"/>
+            <path d="m12 12 3 3 5-6"/>
+          </svg>
+          <div>
+            <h3>AWS Certified Machine Learning – Associate</h3>
+            <p>Amazon Web Services (AWS) <span>MLA&#45;C02</span></p>
+          </div>
+        </div>
+        <h3 class="course-heading">Courses and specializations</h3>
+        <ul class="courses" role="list">
+          <li><strong>Machine Learning Specialization</strong>DeepLearning.AI on Coursera</li>
+          <li><strong>Generative AI with LLMs</strong>DeepLearning.AI on Coursera</li>
+          <li><strong>Applied Data Science with Python</strong>University of Michigan on Coursera</li>
+          <li><strong>Mathematics for Machine Learning</strong>Coursera</li>
+          <li><strong>MLflow in Action</strong>Udemy</li>
+          <li><strong>Neo4j Graph Academy Courses</strong>Neo4j</li>
+          <li><strong>Python Mega Course: Build 20 Apps</strong>Udemy</li>
+          <li><strong>Python OOP: Beginner to Pro</strong>Udemy</li>
+        </ul>
       </div>
     </section>
   </main>
@@ -163,5 +196,8 @@
   </dialog>
 </body>
 </html>
+
+
+
 
 

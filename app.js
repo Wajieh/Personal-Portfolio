@@ -32,6 +32,12 @@ const examples = {
     options: ['Which claims were denied?', 'Who filed claim 102?', 'Which visits led to claims?'],
     render: query
   },
+  claims: {
+    title: 'Healthcare Claims Denial Predictor',
+    label: 'Sample claim',
+    options: ['Claim 104', 'Claim 221', 'Claim 305'],
+    render: claims
+  },
   harp: {
     title: 'HARP Assistive Robot',
     label: 'Simulate a gesture',
@@ -143,4 +149,21 @@ function robot(i) {
     </svg>
     <div><p>Action detected</p><strong>${['Hand raised','Reaching','At rest'][i]}</strong>
     <p>Robot response</p><q>${response}</q></div></div>`;
+}
+
+
+// Illustrative contributions in percentage points relative to a 30% baseline.
+function claims(index) {
+  const factors = [
+    [['Missing authorization', 32], ['Late filing', 16], ['Coverage verified', -6]],
+    [['Authorization on file', -14], ['Timely filing', -7], ['Code mismatch', 5]],
+    [['Incomplete records', 18], ['Code mismatch', 11], ['Timely filing', -7]]
+  ][index];
+  const risk = factors.reduce((total, [, value]) => total + value, 30);
+  return `<p>Estimated denial risk</p><strong>${risk}%</strong>
+    <p>Change from 30% baseline in percentage points</p>
+    ${factors.map(([name, value]) => `<div class="factor">
+      <span>${name}</span><b>${value > 0 ? '+' : ''}${value}</b>
+      <div aria-hidden="true"><i style="width:${Math.abs(value)*2.5}%;background:${value>0?'var(--blue)':'var(--ink)'}"></i></div>
+    </div>`).join('')}`;
 }

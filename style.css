@@ -103,7 +103,21 @@ li::marker { color: var(--blue) }
 .note { font-size: .88rem; margin-top: 32px }
 dt { font-weight: 680 }
 dd { margin: 4px 0 20px }
-.cert { padding-top: 24px; border-top: 1px solid var(--line); color: var(--blue); font-weight: 620 }
+#skills dl, #skills dd:last-child { margin-bottom: 0 }
+#certifications { border-top: 1px solid var(--line) }
+.credential { display: flex; gap: 16px; align-items: flex-start; background: var(--tint); padding: clamp(16px, 2vw, 28px); border-radius: 16px }
+.credential svg { width: 36px; height: 36px; color: var(--blue) }
+.credential h3 { font-size: clamp(1.16rem, 1.55vw, 1.4rem); text-wrap: balance }
+.credential p { margin-top: 6px; color: var(--text); font-size: .94rem }
+.credential span { display: inline-block; font-weight: 650; color: var(--blue); margin-inline-start: .4em }
+.course-heading { font-size: 1.2rem; margin-top: 36px }
+.courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 32px; list-style: none; padding: 0; max-width: none }
+.courses li { padding: 16px 0; margin: 0; border-top: 1px solid var(--line); font-size: .91rem }
+.courses strong { display: block; font-size: 1rem; margin-bottom: 2px; line-height: 1.45 }
+@media(max-width: 524px) {
+  .credential { flex-direction: column; gap: 12px }
+  .credential span { display: block; margin: 4px 0 0 }
+}
 footer { background: var(--ink); color: white }
 footer h2::before { background: white }
 footer p { margin: 32px 0 12px }
@@ -139,11 +153,12 @@ footer :focus-visible { outline-color: white }
   .actions { margin-top: 34px; gap: 12px }
   .surface { position: absolute; width: min(61%, 780px); right: max(-6.75%, -88px); top: 50%; transform: translateY(-50%); margin: 0 }
   .split { grid-template-columns: 29% 1fr; gap: 4% }
-  .projects { grid-template-columns: repeat(3,1fr); gap: clamp(20px, 2.4vw, 36px) }
+  .projects { grid-template-columns: repeat(2,1fr); gap: clamp(20px, 2.4vw, 36px) }
   .projects h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem) }
   .links { gap: 16px }
 }
 @media(min-width:850px) and (max-width:1100px) {
+  .bar nav, .bar #toggle:not([hidden])[aria-expanded=false] + nav { gap: clamp(14px, 1.8vw, 20px); font-size: .9rem }
   .actions { gap: 8px }
   .actions .btn { font-size: .85rem; padding: 10px 12px; gap: 7px; min-height: 44px }
   .surface { width: 60% }
@@ -199,5 +214,9 @@ select { max-width: 100%; padding: 8px 12px; min-height: 44px; border-radius: 10
 @media(min-width: 850px) and (max-width: 930px) {
   .surface { width: 57% }
   .links { gap: 12px }
-  .projects h3 { min-height: 2.6em }
+
 }
+
+.factor { display: grid; grid-template-columns: 1fr auto; gap: 5px; margin-top: 14px }
+.factor div { grid-column: 1 / -1; background: var(--tint) }
+.factor i { display: block; height: 10px; border-radius: 4px }
