@@ -88,18 +88,33 @@ strong { color: var(--ink); font-weight: 670 }
 ul { padding-left: 1.15em; margin-top: 14px; max-width: 73ch; color: var(--text) }
 li + li { margin-top: 8px }
 li::marker { color: var(--blue) }
-.projects { display: grid; gap: 40px; margin-top: 36px }
-.projects article { display: flex; flex-direction: column; min-width: 0 }
-.shot { background: #e0ebff; border-radius: 16px; overflow: hidden; display: block }
+.projects { display: grid; gap: 28px; margin-top: 36px }
+.projects article {
+  --inset: clamp(16px, 2vw, 28px);
+  display: flex; flex-direction: column; min-width: 0;
+  border-radius: 20px; border: 1px solid var(--line);
+  background: white; box-shadow: 0 3px 8px #101c3506;
+}
+.shot {
+  container-type: inline-size; display: grid; place-items: center;
+  width: 100%; aspect-ratio: 3 / 2; overflow: hidden;
+  border-radius: 19px 19px 0 0; background: #dfebff;
+}
+.shot:focus-visible { outline-offset: -5px }
 .shot img { width: 100% }
-.projects h3 { margin: 22px 0 10px }
+.projects article > :not(.shot) { margin-inline: var(--inset) }
+.projects h3 { margin-block: 22px 10px }
 .projects p, dd, .note { color: var(--text) }
-.stack { font-size: .88rem; font-weight: 550; padding-block: 16px 8px; margin-top: auto }
-.links { gap: 24px; flex-wrap: wrap }
+.stack { font-size: .88rem; font-weight: 550; padding-block: 16px 20px; margin-top: auto }
+.links { gap: 12px; flex-wrap: wrap; justify-content: space-between; padding-block: 8px; border-top: 1px solid var(--line) }
 .links a, .social a { min-height: 44px; font-weight: 650; font-size: .94rem; gap: 5px }
 .links a:first-child { color: var(--blue) }
 .links svg,.social svg { width: 1em; stroke-width: 2 }
 .links a:hover,footer a:hover { text-decoration: underline; text-underline-offset: 5px }
+.projects article:has(:focus-visible) { border-color: var(--blue) }
+@media (hover:hover) and (pointer:fine) {
+  .projects article:hover { border-color: #9ab8ff; box-shadow: 0 16px 38px -16px #174fe039 }
+}
 .note { font-size: .88rem; margin-top: 32px }
 dt { font-weight: 680 }
 dd { margin: 4px 0 20px }
@@ -165,14 +180,6 @@ footer :focus-visible { outline-color: white }
   .lead { font-size: 1.06rem }
   .links a { font-size: .86rem }
 }
-@media(prefers-reduced-motion:no-preference) {
-  :root { scroll-behavior: smooth }
-  .btn { transition: background-color .18s, color .18s, border-color .18s }
-  .shot img { transition: transform .25s }
-  .shot:hover img { transform: scale(1.03) }
-}
-
-
 /* Interactive project examples */
 body:has(dialog[open]) { overflow: hidden }
 dialog {
@@ -220,3 +227,67 @@ select { max-width: 100%; padding: 8px 12px; min-height: 44px; border-radius: 10
 .factor { display: grid; grid-template-columns: 1fr auto; gap: 5px; margin-top: 14px }
 .factor div { grid-column: 1 / -1; background: var(--tint) }
 .factor i { display: block; height: 10px; border-radius: 4px }
+
+/* Scale the live demo graphics to the preview width, independent of the viewport. */
+.display.mini { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; --ease: cubic-bezier(.22, .8, .28, 1) }
+  .btn { transition: background-color .18s, color .18s, border-color .18s }
+  .shot.has-preview img { display: none }
+  .display.mini {
+    display: flex; flex-direction: column; justify-content: center;
+    width: 82%; height: 82%; padding: 4.5cqw; background: white;
+    color: var(--text); font-size: 3cqw; line-height: 1.35;
+    border-radius: 2.4cqw; box-shadow: 0 1.2cqw 2.5cqw #174fe012;
+  }
+  .mini strong { font-size: 5.2cqw }
+  .mini.forecast svg { margin-top: 2cqw }
+  .mini.cypher { background: var(--ink) }
+  .mini.cypher code { color: white; margin-bottom: 3cqw; padding: 2.8cqw; border-radius: 1.6cqw }
+  .mini.cypher text { font-size: 17px }
+  .mini .factor { margin-top: 2cqw; gap: .6cqw }
+  .mini .factor i { height: 1.6cqw }
+  .mini .pose { display: grid }
+  .mini .pose svg { width: 100%; margin: 0 }
+  .mini .pose strong { font-size: 4.7cqw; margin: 1cqw 0 3cqw }
+  .mini .pose q { font-size: 3.3cqw; margin-top: 1cqw }
+
+  /* Keep text steady while the illustration responds to the active card. */
+  .projects article { transition: transform .24s var(--ease), border-color .2s, box-shadow .24s }
+  .shot > * { transition: transform .36s var(--ease) }
+  .links svg { transition: transform .2s var(--ease) }
+  .projects article:has(:focus-visible) { transform: translateY(-4px); box-shadow: 0 12px 32px -16px #174fe042 }
+  .shot:focus-visible > * { transform: scale(1.035) }
+  .links a:focus-visible svg { transform: translate(2px, -2px) }
+  @media (hover:hover) and (pointer:fine) {
+    .projects article:hover { transform: translateY(-5px) }
+    .projects article:hover .shot > * { transform: scale(1.035) }
+    .links a:hover svg { transform: translate(2px, -2px) }
+  }
+  .projects article:has(a:active) { transform: scale(.988); transition-duration: 80ms }
+  dialog[open] { animation: open-panel .2s var(--ease) }
+
+  /* Each graphic runs once as it comes into view, then on demo changes. */
+  :is(.in-view, #preview) .prediction { animation: trace .75s ease-in-out }
+  :is(.in-view, #preview) .band { animation: fill .75s ease-in-out }
+  :is(.in-view, #preview) .endpoint { animation: appear .24s .7s var(--ease) backwards; transform-box: fill-box; transform-origin: center }
+  :is(.in-view, #preview) .edges { animation: trace .55s ease-out }
+  :is(.in-view, #preview) .node { animation: appear .32s .22s var(--ease) backwards }
+  :is(.in-view, #preview) .factor i { animation: fill .55s var(--ease) backwards }
+  :is(.in-view, #preview) .factor:nth-of-type(2) i { animation-delay: .08s }
+  :is(.in-view, #preview) .factor:nth-of-type(3) i { animation-delay: .16s }
+  :is(.in-view, #preview) .wave { transform-origin: 198px 92px; animation: greet .95s ease-in-out }
+  .credential.in-view svg { animation: appear .32s var(--ease) }
+  .credential.in-view .check { animation: trace .45s .16s ease-out backwards }
+}
+@keyframes trace {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1 }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0 }
+}
+@keyframes fill { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+@keyframes appear { from { opacity: 0; transform: scale(.8) } to { opacity: 1; transform: scale(1) } }
+@keyframes open-panel { from { transform: translateY(8px) scale(.985) } }
+@keyframes greet {
+  22%, 66% { transform: rotate(-21deg) }
+  44%, 84% { transform: rotate(12deg) }
+}

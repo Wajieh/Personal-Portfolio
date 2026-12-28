@@ -46,6 +46,30 @@ const examples = {
   }
 };
 
+// Reuse the demo graphics for motion. Static screenshots remain the fallback.
+if (CSS.supports('width: 1cqw') && 'IntersectionObserver' in window) {
+  const threshold = 0.45;
+  const once = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio < threshold) continue;
+      once.unobserve(target);
+      target.classList.add('in-view');
+    }
+  }, { threshold });
+
+  for (const shot of document.querySelectorAll('.shot')) {
+    const key = shot.hash.slice(1);
+    const panel = document.createElement('div');
+    panel.className = 'display mini ' + key;
+    panel.setAttribute('aria-hidden', 'true');
+    panel.innerHTML = examples[key].render(0, 'preview-grid');
+    shot.append(panel);
+    shot.classList.add('has-preview');
+    once.observe(shot);
+  }
+  once.observe(document.querySelector('.credential'));
+}
+
 const dialog = document.querySelector('dialog');
 const preview = document.querySelector('#preview');
 function openDemo(key) {
@@ -105,11 +129,11 @@ function cashFlow(index) {
   return `<p>Projected cash flow</p><strong>$${end.toLocaleString('en-US')},000</strong>
     <svg aria-hidden="true" viewBox="0 0 570 232">
       ${[30,60,90,120].map(n=>`<text x="0" y="${240-n*1.8}">${n}k</text><path d="M48 ${235-n*1.8}h507" stroke="#dae2f0"/>`).join('')}
-      <polygon points="${band}" fill="#dbe7ff"/>
+      <polygon class="band" points="${band}" fill="#dbe7ff"/>
       <path d="M300 12V193" stroke="#67758e" stroke-dasharray="4 6"/>
       <polyline points="${path(actual,48,252)}" stroke="#101c35" stroke-width="4"/>
-      <polyline points="${path(future,300,255)}" stroke="#174fe0" stroke-width="4"/>
-      <circle cx="555" cy="${235-end*1.8}" r="6" fill="#174fe0"/>
+      <polyline class="prediction" pathLength="1" points="${path(future,300,255)}" stroke="#174fe0" stroke-width="4"/>
+      <circle class="endpoint" cx="555" cy="${235-end*1.8}" r="6" fill="#174fe0"/>
       <text x="48" y="220">Actual</text><text x="300" y="220" text-anchor="middle">Today</text>
       <text x="555" y="220" text-anchor="end">Day ${days}</text>
     </svg>`;
@@ -124,28 +148,34 @@ function query(i) {
   const [match, result, labels] = samples[i];
   return `<code><b>MATCH</b> ${match}<br><b>RETURN</b> ${result}</code>
     <svg viewBox="0 0 560 190" role="img" aria-label="Example graph: ${labels.join(', ')}">
-      <path d="M95 128 280 65 465 128" stroke="#90b7ff" stroke-width="3"/>
+      <path class="edges" d="M280 65 95 128M280 65 465 128" pathLength="2" stroke="#90b7ff" stroke-width="3"/>
       ${labels.map((label,k)=>`<g transform="translate(${[95,465,280][k]} ${k===2?65:128})">
-        <circle r="59" fill="#ffffff0d" stroke="#9fbfff" stroke-width="1"/>
-        <circle r="51" fill="${k===2?'#174fe0':'#ffffff'}"/>
-        <text text-anchor="middle" y="6" fill="${k===2?'white':'#101c35'}">${label}</text>
+        <g class="${k===2?'hub':'node'}">
+          <circle r="59" fill="#ffffff0d" stroke="#9fbfff" stroke-width="1"/>
+          <circle r="51" fill="${k===2?'#174fe0':'#ffffff'}"/>
+          <text text-anchor="middle" y="6" fill="${k===2?'white':'#101c35'}">${label}</text>
+        </g>
       </g>`).join('')}
     </svg>`;
 }
 
-function robot(i) {
+function robot(i, gridId = 'grid') {
   const arm = [[[198,92],[210,32]], [[205,130],[248,130]], [[185,174],[198,224]]][i];
   const points = [[136,89],[94,105],[84,166],[97,219],[178,105],...arm,[136,202],[111,270],[164,270]];
   const response = ['I see your hand. How can I help?', 'What would you like me to pick up?', 'I’m here when you need me.'][i];
   return `<div class="pose">
     <svg viewBox="0 0 272 306" aria-hidden="true">
-      <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#bdd3ff"/></pattern>
-      <rect width="272" height="306" fill="url(#grid)"/>
+      <pattern id="${gridId}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#bdd3ff"/></pattern>
+      <rect width="272" height="306" fill="url(#${gridId})"/>
       <path d="M12 42V12h30M230 12h30v30M12 264v30h30M230 294h30v-30" stroke="#174fe0" stroke-width="3"/>
       <circle cx="136" cy="55" r="23" fill="#b2cdff" stroke="#174fe0" stroke-width="4"/>
-      <polyline points="${[3,2,1,0,4,5,6].map(n=>points[n]).join(' ')}" stroke="#174fe0" stroke-width="9"/>
+      <polyline points="${[3,2,1,0,4,5].map(n=>points[n]).join(' ')}" stroke="#174fe0" stroke-width="9"/>
+      <g class="${i === 0 ? 'wave' : ''}">
+        <line x1="${arm[0][0]}" y1="${arm[0][1]}" x2="${arm[1][0]}" y2="${arm[1][1]}" stroke="#174fe0" stroke-width="9"/>
+        <circle cx="${arm[1][0]}" cy="${arm[1][1]}" r="7" fill="white" stroke="#174fe0" stroke-width="4"/>
+      </g>
       <path d="M136 89V202L111 270M136 202 164 270" stroke="#174fe0" stroke-width="9"/>
-      ${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="white" stroke="#174fe0" stroke-width="4"/>`).join('')}
+      ${points.filter((_, n) => n !== 6).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="white" stroke="#174fe0" stroke-width="4"/>`).join('')}
     </svg>
     <div><p>Action detected</p><strong>${['Hand raised','Reaching','At rest'][i]}</strong>
     <p>Robot response</p><q>${response}</q></div></div>`;
